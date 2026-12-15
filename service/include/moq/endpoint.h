@@ -133,7 +133,7 @@ typedef enum moq_transport_backend {
                                            The reserved CLI spelling is
                                            "wtquic-msquic" (never bare
                                            "wtquic"). Else MOQ_ERR_UNSUPPORTED. */
-    MOQ_TRANSPORT_BACKEND_BROWSER       /* WEBTRANSPORT only, when compiled in
+    MOQ_TRANSPORT_BACKEND_BROWSER,      /* WEBTRANSPORT only, when compiled in
                                            (moq_wasm_wt_managed, built with
                                            Emscripten): the browser's own
                                            WebTransport API on the page's one
@@ -146,6 +146,20 @@ typedef enum moq_transport_backend {
                                            mode, a ca_file, a certificate
                                            callback or an SNI override are
                                            MOQ_ERR_UNSUPPORTED. RAW_QUIC is
+                                           MOQ_ERR_UNSUPPORTED. */
+    MOQ_TRANSPORT_BACKEND_QUICST        /* RAW_QUIC and WEBTRANSPORT, when
+                                           compiled in (moq_quicst_managed: the
+                                           quicst sans-I/O QUIC engine through
+                                           its C API; client-only, owns one
+                                           network thread). RAW_QUIC is
+                                           exact-version, like mvfst and
+                                           MsQuic: AUTO needs an EXACT version
+                                           policy. WEBTRANSPORT offers the
+                                           whole version list and the server
+                                           picks; the current dialect only
+                                           (wt_profile CURRENT or default).
+                                           Explicit opt-in only: AUTO never
+                                           resolves here. Else
                                            MOQ_ERR_UNSUPPORTED. */
 } moq_transport_backend_t;
 
